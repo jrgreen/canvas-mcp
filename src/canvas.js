@@ -52,7 +52,7 @@ export function createCanvasClient({ baseUrl, token, userAgent, fetchImpl = glob
 	}
 
 	/** Fetches a collection, following `Link: rel="next"` pagination up to MAX_PAGES. */
-	async function getList(path, params = {}) {
+	async function getList(path, params = {}, { requireComplete = false } = {}) {
 		let url = buildUrl(path, { per_page: 100, ...params });
 		const out = [];
 		for (let page = 0; url && page < MAX_PAGES; page++) {
@@ -61,8 +61,12 @@ export function createCanvasClient({ baseUrl, token, userAgent, fetchImpl = glob
 			const next = parseNextLink(res.headers.get("Link"));
 			// Never follow a pagination link that points away from the configured Canvas host,
 			// otherwise the bearer token could be sent to a third party.
+			if (requireComplete && next && new URL(next).origin !== origin) {
+				throw new Error("Canvas pagination left the configured origin");
+			}
 			url = next && new URL(next).origin === origin ? next : undefined;
 		}
+		if (requireComplete && url) throw new Error("Canvas list exceeds the safe pagination limit; narrow the query");
 		return out;
 	}
 

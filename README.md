@@ -67,6 +67,18 @@ Every one of the 26 tools issues `GET` requests only. The server cannot submit, 
 
 Parameters and output fields for each tool are documented in [docs/tools.md](docs/tools.md).
 
+## Optional instructor extension
+
+The original 26 tools remain available. Instructor capabilities are **off by default**.
+With institutional authorization, enable `aggregate` for a single course's rounded summary
+statistics, or `identifiable` for seven instructor tools including the roster, enrollment
+totals, assignment scores, individual grades, and missing/ungraded work.
+
+Set `INSTRUCTOR_MODE` and `INSTRUCTOR_COURSE_IDS` only after reviewing
+[the instructor deployment and privacy guide](docs/instructor.md).
+Instructor mode does not change the existing endpoint or Docker/Railway configuration.
+The existing URL secret is a bearer credential, not per-user authorization.
+
 ## How it works
 
 ```mermaid
