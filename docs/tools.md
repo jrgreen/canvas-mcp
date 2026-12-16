@@ -224,6 +224,11 @@ This contains everything needed to answer "what do I need on the final" question
 
 ---
 
+## Optional instructor tools
+
+See [Instructor extension](instructor.md) for tool inputs, method definitions,
+permission checks, privacy limitations and opt-in requirements.
+
 ## Files
 
 ### `list_files`

@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Optional instructor tools, disabled by default, with an explicit course allowlist,
+  Canvas permission checks, aggregate-only mode and separately enabled identifiable mode.
+- Instructor requests fail on incomplete Canvas pagination rather than reporting incomplete results.
+
 - `Dockerfile` and `.dockerignore` for container hosts; the ignore file keeps `.env`, `.dev.vars` and `node_modules` out of the build context.
 - Gagarin Cloud deployment guide under "Other hosting options".
 - `get_discussion` takes an `offset` and returns `next_offset` and `replies_total`, so a thread longer than 150 replies can be read in full, one page at a time.

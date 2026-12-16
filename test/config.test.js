@@ -14,6 +14,7 @@ test("accepts a valid environment and normalises the base URL", () => {
 		token: "token",
 		secret: "a".repeat(48),
 		port: 8080,
+		instructor: { mode: "off", courseIds: [] },
 	});
 });
 

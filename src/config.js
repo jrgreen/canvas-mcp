@@ -30,7 +30,19 @@ export function loadConfig(env = process.env) {
 	const port = Number(env.PORT ?? 8080);
 	if (!Number.isInteger(port) || port < 0 || port > 65535) problems.push(`PORT is not a valid port: ${env.PORT}`);
 
+	const instructorMode = env.INSTRUCTOR_MODE ?? "off";
+	const allowedCourses = (env.INSTRUCTOR_COURSE_IDS ?? "").split(",").map((v) => v.trim()).filter(Boolean);
+	if (!["off", "aggregate", "identifiable"].includes(instructorMode)) {
+		problems.push("INSTRUCTOR_MODE must be off, aggregate, or identifiable");
+	}
+	if (instructorMode !== "off") {
+		if (!allowedCourses.length || allowedCourses.some((id) => !/^[1-9][0-9]*$/.test(id) || !Number.isSafeInteger(Number(id)))) {
+			problems.push("INSTRUCTOR_COURSE_IDS must list approved positive Canvas course IDs");
+		}
+		if (!baseUrl?.startsWith("https://")) problems.push("Instructor mode requires HTTPS Canvas");
+	}
+
 	if (problems.length) throw new ConfigError(problems.join("\n"));
 
-	return { baseUrl: new URL(baseUrl).origin, token, secret, port };
+	return { baseUrl: new URL(baseUrl).origin, token, secret, port, instructor: { mode: instructorMode, courseIds: allowedCourses.map(Number) } };
 }

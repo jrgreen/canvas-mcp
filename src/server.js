@@ -18,7 +18,7 @@ const canvas = createCanvasClient({
 	userAgent: `canvas-mcp/${VERSION}`,
 });
 
-const server = createApp({ canvas, secret: config.secret }).listen(config.port, () => {
+const server = createApp({ canvas, secret: config.secret, instructor: config.instructor }).listen(config.port, () => {
 	console.log(`canvas-mcp ${VERSION} listening on :${config.port} (Canvas: ${config.baseUrl})`);
 });
 
